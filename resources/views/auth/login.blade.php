@@ -29,17 +29,23 @@
 
                         <div class="mb-3">
                             <label for="email" class="form-label">Email Address</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text bg-light border-end-0 @error('email') border-danger @enderror"><i class="bi bi-envelope"></i></span>
                                 <input type="email" class="form-control bg-light border-start-0 @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com" required autofocus>
+                                @error('email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
-                                <input type="password" class="form-control bg-light border-start-0" id="password" name="password" placeholder="Enter your password" required>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text bg-light border-end-0 @error('password') border-danger @enderror"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control bg-light border-start-0 @error('password') is-invalid @enderror" id="password" name="password" placeholder="Enter your password" required>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
 

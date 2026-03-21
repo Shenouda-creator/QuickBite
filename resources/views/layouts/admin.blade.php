@@ -30,13 +30,35 @@
             --text-color: #6c757d;
             --heading-color: #2b2d42;
             --bg-light: #f8f9fa;
+            
+            /* Fluid Typography Variables */
+            --font-size-base: 1rem;
+            --font-size-h1: clamp(1.8rem, 5vw, 2.5rem);
+            --font-size-h2: clamp(1.5rem, 4vw, 2rem);
+            --font-size-h3: clamp(1.2rem, 3vw, 1.5rem);
+            --font-size-sm: 0.875rem;
+            --font-size-xs: 0.75rem;
+        }
+
+        /* Responsive base font size */
+        @media (max-width: 768px) {
+            :root {
+                --font-size-base: 0.9375rem;
+            }
         }
 
         body {
             font-family: 'Public Sans', sans-serif;
+            font-size: var(--font-size-base);
             background-color: var(--bg-light);
+            color: var(--text-color);
             overflow-x: hidden;
+            line-height: 1.6;
         }
+
+        h1, .h1 { font-size: var(--font-size-h1); font-weight: 700; color: var(--heading-color); }
+        h2, .h2 { font-size: var(--font-size-h2); font-weight: 700; color: var(--heading-color); }
+        h3, .h3 { font-size: var(--font-size-h3); font-weight: 600; color: var(--heading-color); }
 
         /* Sidebar */
         .sidebar {
@@ -55,7 +77,7 @@
             padding: 1.5rem;
             display: flex;
             align-items: center;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
             font-weight: 700;
             color: var(--heading-color);
             text-decoration: none;
@@ -73,6 +95,7 @@
             color: var(--text-color);
             text-decoration: none;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: all 0.2s;
             border-left: 3px solid transparent;
         }
@@ -85,13 +108,13 @@
 
         .menu-item i {
             margin-right: 12px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
 
         /* Main Content */
         .main-content {
             margin-left: var(--sidebar-width);
-            padding: 2rem;
+            padding: clamp(1rem, 3vw, 2rem);
             transition: all 0.3s ease;
         }
 
@@ -100,6 +123,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .admin-profile {
@@ -146,7 +171,7 @@
         .bg-purple-soft { background: rgba(111, 66, 193, 0.1); color: #6f42c1; }
 
         .stat-value {
-            font-size: 1.8rem;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
             font-weight: 700;
             color: var(--heading-color);
             margin-bottom: 0.2rem;
@@ -154,7 +179,7 @@
 
         .stat-label {
             color: var(--text-color);
-            font-size: 0.9rem;
+            font-size: var(--font-size-sm);
         }
 
         @media (max-width: 991px) {
@@ -164,7 +189,7 @@
 
         /* Notifications */
         .notification-dropdown {
-            width: 320px;
+            width: clamp(280px, 90vw, 320px);
             max-height: 400px;
             overflow-y: auto;
             border: none;
@@ -216,8 +241,9 @@
         /* Dark Mode Admin Overrides */
         [data-theme="dark"] {
             --bg-light: #0a0a1a;
-            --heading-color: #f8f9fa;
-            --text-color: #a0a0c0;
+            --heading-color: #ffffff;
+            --text-color: #cbd5e0;
+            --secondary-color: #a0aec0;
         }
 
         [data-theme="dark"] body {
@@ -236,14 +262,25 @@
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
+        [data-theme="dark"] .menu-item {
+            color: var(--text-color);
+        }
+
         [data-theme="dark"] .stat-card,
         [data-theme="dark"] .card {
             background: #1f1f3a;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            color: var(--text-color);
         }
 
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, 
+        [data-theme="dark"] .h1, [data-theme="dark"] .h2, [data-theme="dark"] .h3,
         [data-theme="dark"] .stat-value {
             color: white;
+        }
+
+        [data-theme="dark"] .text-muted {
+            color: var(--secondary-color) !important;
         }
 
         [data-theme="dark"] .btn-light {
@@ -268,6 +305,7 @@
 
         [data-theme="dark"] .notification-item {
             border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-color);
         }
 
         [data-theme="dark"] .notification-item:hover {
@@ -294,6 +332,111 @@
         [data-theme="dark"] .table tbody td {
             border-bottom-color: rgba(255,255,255,0.05);
         }
+
+        /* Professional Admin Data Views */
+        .admin-card {
+            background: #fff;
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .admin-table {
+            width: 100%;
+            margin-bottom: 0;
+            color: var(--text-color);
+            vertical-align: middle;
+        }
+
+        .admin-table thead th {
+            background-color: #f8f9fa;
+            color: var(--secondary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.025em;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .admin-table tbody td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 0.95rem;
+        }
+
+        .admin-table tbody tr:last-child td { border-bottom: none; }
+        .admin-table tbody tr:hover { background-color: rgba(255, 107, 53, 0.02); }
+
+        /* Soft Badges */
+        .badge-soft {
+            padding: 0.35em 0.8em;
+            font-weight: 600;
+            border-radius: 8px;
+            font-size: 0.75rem;
+        }
+        .badge-soft-success { background-color: rgba(25, 135, 84, 0.1); color: #198754; }
+        .badge-soft-warning { background-color: rgba(255, 193, 7, 0.1); color: #997404; }
+        .badge-soft-danger { background-color: rgba(220, 53, 69, 0.1); color: #dc3545; }
+        .badge-soft-primary { background-color: rgba(255, 107, 53, 0.1); color: var(--primary-color); }
+        .badge-soft-info { background-color: rgba(13, 202, 240, 0.1); color: #0dcaf0; }
+
+        /* Action Buttons */
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+        }
+        .action-btn-primary { background: rgba(255, 107, 53, 0.1); color: var(--primary-color); }
+        .action-btn-primary:hover { background: var(--primary-color); color: white; }
+        .action-btn-danger { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+        .action-btn-danger:hover { background: #dc3545; color: white; }
+        .action-btn-info { background: rgba(13, 202, 240, 0.1); color: #0dcaf0; }
+        .action-btn-info:hover { background: #0dcaf0; color: white; }
+
+        /* Dark Mode Admin Overrides */
+        [data-theme="dark"] {
+            --bg-light: #0a0a1a;
+            --heading-color: #ffffff;
+            --text-color: #cbd5e0;
+            --secondary-color: #94a3b8;
+        }
+
+        [data-theme="dark"] .admin-card {
+            background: #1f1f3a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        [data-theme="dark"] .admin-table thead th {
+            background-color: #1a1a2e;
+            color: #94a3b8;
+            border-bottom-color: rgba(255,255,255,0.05);
+        }
+
+        [data-theme="dark"] .admin-table tbody td {
+            border-bottom-color: rgba(255,255,255,0.05);
+        }
+
+        [data-theme="dark"] .admin-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        [data-theme="dark"] .badge-soft-success { background-color: rgba(25, 135, 84, 0.2); color: #2ecc71; }
+        [data-theme="dark"] .badge-soft-warning { background-color: rgba(255, 193, 7, 0.2); color: #f1c40f; }
+        [data-theme="dark"] .badge-soft-danger { background-color: rgba(220, 53, 69, 0.2); color: #e74c3c; }
+        [data-theme="dark"] .badge-soft-primary { background-color: rgba(255, 107, 53, 0.2); color: #ff8c5a; }
+
+        .theme-text-bold { font-weight: 700; color: #1a202c; }
+        [data-theme="dark"] .theme-text-bold { color: #ffffff !important; }
 
         /* Theme Toggle Icon Sync */
         #themeToggle .sun-icon { display: none; }

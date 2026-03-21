@@ -17,56 +17,71 @@
     </div>
 @endif
 
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
+<div class="admin-card">
+    <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">All Roles</h5>
+        <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add Role
+        </a>
+    </div>
+    <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
+            <table class="admin-table">
+                <thead>
                     <tr>
-                        <th>Role Name</th>
-                        <th>Slug</th>
+                        <th width="200">Role Name</th>
+                        <th width="150">Slug</th>
                         <th>Permissions</th>
-                        <th width="150">Actions</th>
+                        <th width="120" class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($roles as $role)
                         <tr>
-                            <td class="fw-bold">{{ $role->name }}</td>
-                            <td class="text-muted">{{ $role->slug }}</td>
+                            <td><span class="theme-text-bold">{{ $role->name }}</span></td>
+                            <td><code class="small text-primary bg-light px-2 py-1 rounded">{{ $role->slug }}</code></td>
                             <td>
-                                @foreach($role->permissions->take(3) as $permission)
-                                    <span class="badge bg-secondary mb-1">{{ $permission->name }}</span>
-                                @endforeach
-                                @if($role->permissions->count() > 3)
-                                    <span class="badge bg-light text-dark border">+{{ $role->permissions->count() - 3 }} more</span>
-                                @endif
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach($role->permissions->take(4) as $permission)
+                                        <span class="badge badge-soft badge-soft-info">{{ $permission->name }}</span>
+                                    @endforeach
+                                    @if($role->permissions->count() > 4)
+                                        <span class="badge badge-soft badge-soft-secondary">+{{ $role->permissions->count() - 4 }} more</span>
+                                    @endif
+                                </div>
                             </td>
-                            <td>
-                                <div class="btn-group">
-                                    <a href="{{ route('admin.roles.edit', $role->id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="{{ route('admin.roles.edit', $role->id) }}" class="action-btn action-btn-primary" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
                                     <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this role?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                        <button type="submit" class="action-btn action-btn-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
                                     </form>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-5 text-muted">
-                                <i class="bi bi-shield-lock fs-1 d-block mb-2"></i>
-                                No roles found
+                            <td colspan="4" class="text-center py-5">
+                                <div class="py-4">
+                                    <i class="bi bi-shield-lock fs-1 text-muted opacity-25 d-block mb-3"></i>
+                                    <h6 class="text-muted fw-normal">No roles defined yet.</h6>
+                                    <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary mt-2">Create First Role</a>
+                                </div>
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">
-            {{ $roles->links('pagination::custom') }}
-        </div>
+    </div>
+    <div class="card-footer bg-transparent border-0 px-4 py-3">
+        {{ $roles->links('pagination::custom') }}
     </div>
 </div>
 @endsection

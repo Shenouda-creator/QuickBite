@@ -11,7 +11,12 @@ use App\Http\Controllers\AdminNotificationController;
 use App\Http\Controllers\OrderTrackingController;
 use App\Http\Controllers\AddressController;
 
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\AIBotController;
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/api/ai/chat', [AIBotController::class, 'chat'])->name('api.ai.chat');
+Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->name('search.suggestions');
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
 Route::get('/restaurants', [RestaurantController::class, 'index'])->name('restaurants.index');
 Route::get('/restaurants/{id}', [RestaurantController::class, 'show'])->name('restaurants.show');

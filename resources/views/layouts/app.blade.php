@@ -167,11 +167,16 @@
     </div>
     <div class="cart-overlay" id="cartOverlay"></div>
 
+    <!-- AI Bot Global Component -->
+    <x-ai-bot />
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         window.isAuthenticated = {{ auth()->check() ? 'true' : 'false' }};
     </script>
+    <script src="{{ asset('js/autocomplete.js') }}"></script>
+    <script src="{{ asset('js/ai-bot.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
     @stack('scripts')
 </body>

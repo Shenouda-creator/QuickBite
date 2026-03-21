@@ -14,7 +14,7 @@
                 <div class="col-lg-6">
                     <div class="search-box menu-search">
                         <i class="bi bi-search"></i>
-                        <input type="text" placeholder="Search for food..." id="menuSearch">
+                        <input type="text" placeholder="Search for food..." id="menuSearch" data-autocomplete="menu_items">
                         <button class="btn btn-find" id="searchBtn"><i class="bi bi-search"></i> Search</button>
                     </div>
                 </div>
@@ -28,11 +28,6 @@
                 <!-- Sidebar Filters -->
                 <div class="col-lg-3">
                     <div class="filter-sidebar" data-aos="fade-right">
-                        <div class="filter-header">
-                            <h5><i class="bi bi-funnel"></i> Filters</h5>
-                            <button class="btn-clear" id="clearFilters">Clear All</button>
-                        </div>
-
                         <!-- Categories -->
                         <div class="filter-group">
                             <h6>Categories</h6>
@@ -49,56 +44,6 @@
                                         </a>
                                     </label>
                                 @endforeach
-                            </div>
-                        </div>
-
-                        <!-- Price Range -->
-                        <div class="filter-group">
-                            <h6>Price Range</h6>
-                            <div class="price-range">
-                                <input type="range" min="0" max="50" value="50" id="priceRange">
-                                <div class="price-labels">
-                                    <span>$0</span>
-                                    <span id="priceValue">$50</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Rating -->
-                        <div class="filter-group">
-                            <h6>Rating</h6>
-                            <div class="filter-options">
-                                <label class="filter-option">
-                                    <input type="radio" name="rating" value="4.5"> 4.5+ ⭐
-                                    <span class="checkmark radio"></span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="rating" value="4"> 4+ ⭐
-                                    <span class="checkmark radio"></span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="rating" value="3.5"> 3.5+ ⭐
-                                    <span class="checkmark radio"></span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Dietary -->
-                        <div class="filter-group">
-                            <h6>Dietary</h6>
-                            <div class="filter-options">
-                                <label class="filter-option">
-                                    <input type="checkbox" value="vegetarian"> 🥬 Vegetarian
-                                    <span class="checkmark"></span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" value="vegan"> 🌱 Vegan
-                                    <span class="checkmark"></span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" value="halal"> Halal
-                                    <span class="checkmark"></span>
-                                </label>
                             </div>
                         </div>
                     </div>
@@ -136,17 +81,6 @@
                                                 <i class="bi {{ $item->isLikedBy(auth()->user()) ? 'bi-heart-fill' : 'bi-heart' }}"></i>
                                             </button>
                                         </div>
-                                        {{-- @if($item->badge)
-                                            <span class="item-badge badge-{{ $item->badge }}">
-                                                @if($item->badge == 'hot')
-                                                    🔥 Hot
-                                                @elseif($item->badge == 'new')
-                                                    ✨ New
-                                                @elseif($item->badge == 'bestseller')
-                                                    ⭐ Bestseller
-                                                @endif
-                                            </span>
-                                        @endif --}}
                                         @if($item->old_price)
                                             <span class="discount-badge">
                                                 -{{ round(((($item->old_price - $item->price) / $item->old_price) * 100)) }}%

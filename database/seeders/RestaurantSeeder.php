@@ -18,7 +18,7 @@ class RestaurantSeeder extends Seeder
                 'delivery_time' => '20-30',
                 'delivery_fee' => 2.99,
                 'min_order' => 15,
-                'image' => 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600',
+                'image' => 'assets/restaurants/burger_barn.png',
                 'is_featured' => true,
                 'promo' => '20% OFF',
                 'tags' => ['Burgers', 'Fast Food']
@@ -31,7 +31,7 @@ class RestaurantSeeder extends Seeder
                 'delivery_time' => '25-35',
                 'delivery_fee' => 0,
                 'min_order' => 20,
-                'image' => 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600',
+                'image' => 'assets/restaurants/burger_barn.png',
                 'is_featured' => true,
                 'promo' => 'Free Delivery',
                 'tags' => ['Pizza', 'Italian']
@@ -44,7 +44,7 @@ class RestaurantSeeder extends Seeder
                 'delivery_time' => '30-40',
                 'delivery_fee' => 3.99,
                 'min_order' => 25,
-                'image' => 'https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=600',
+                'image' => 'assets/restaurants/sushi_zen.png',
                 'is_featured' => true,
                 'promo' => null,
                 'tags' => ['Sushi', 'Japanese']
@@ -57,7 +57,7 @@ class RestaurantSeeder extends Seeder
                 'delivery_time' => '25-35',
                 'delivery_fee' => 2.49,
                 'min_order' => 18,
-                'image' => 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600',
+                'image' => 'assets/restaurants/thai_garden.png',
                 'is_featured' => false,
                 'promo' => null,
                 'tags' => ['Thai', 'Asian']

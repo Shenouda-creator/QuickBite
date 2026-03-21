@@ -23,22 +23,37 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof AOS !== 'undefined') AOS.init();
 
     function initCategoryNavigation() {
-        document.querySelectorAll('.category-list li').forEach(item => {
-            item.addEventListener('click', function () {
-                document.querySelectorAll('.category-list li').forEach(i => i.classList.remove('active'));
-                this.classList.add('active');
-                currentCategory = this.dataset.category;
+        const categoryInputs = document.querySelectorAll('#categoryFilter input[name="category"]');
+        categoryInputs.forEach(input => {
+            input.addEventListener('change', function () {
+                currentCategory = this.value;
                 filterMenuItems();
             });
+        });
+
+        // Search Input
+        const searchInput = document.getElementById('itemSearch');
+        searchInput?.addEventListener('input', function () {
+            filterMenuItems();
+        });
+
+        // Sort Select
+        const sortSelect = document.getElementById('sortSelect');
+        sortSelect?.addEventListener('change', function () {
+            sortMenuItems(this.value);
         });
     }
 
     function filterMenuItems() {
-        const items = document.querySelectorAll('.menu-item-card');
+        const query = document.getElementById('itemSearch')?.value.toLowerCase() || '';
+        const items = document.querySelectorAll('.menu-item-card-wrapper');
         let visibleCount = 0;
 
         items.forEach(item => {
-            if (currentCategory === 'all' || item.dataset.category === currentCategory) {
+            const categoryMatch = currentCategory === 'all' || item.dataset.category === currentCategory;
+            const nameMatch = item.dataset.name.includes(query);
+
+            if (categoryMatch && nameMatch) {
                 item.style.display = 'block';
                 visibleCount++;
             } else {
@@ -46,28 +61,44 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        const noResults = document.getElementById('noResults');
         const grid = document.getElementById('menuItemsGrid');
-        // Check if no items visible
+        
         if (visibleCount === 0) {
-            let noMsg = document.getElementById('no-items-msg');
-            if (!noMsg) {
-                noMsg = document.createElement('div');
-                noMsg.id = 'no-items-msg';
-                noMsg.className = 'col-12 text-center py-5';
-                noMsg.innerHTML = '<p class="text-muted">No items in this category</p>';
-                grid.appendChild(noMsg);
-            }
-            noMsg.style.display = 'block';
+            noResults?.classList.remove('d-none');
+            grid?.classList.add('d-none');
         } else {
-            const noMsg = document.getElementById('no-items-msg');
-            if (noMsg) noMsg.style.display = 'none';
+            noResults?.classList.add('d-none');
+            grid?.classList.remove('d-none');
         }
+
+        const resultCount = document.getElementById('resultCount');
+        if (resultCount) resultCount.textContent = visibleCount;
 
         if (typeof AOS !== 'undefined') AOS.refresh();
     }
 
+    function sortMenuItems(criteria) {
+        const grid = document.getElementById('menuItemsGrid');
+        const items = Array.from(grid.querySelectorAll('.menu-item-card-wrapper'));
+
+        items.sort((a, b) => {
+            if (criteria === 'price-low') {
+                return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+            } else if (criteria === 'price-high') {
+                return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+            } else if (criteria === 'name') {
+                return a.dataset.name.localeCompare(b.dataset.name);
+            }
+            return 0; // Default
+        });
+
+        items.forEach(item => grid.appendChild(item));
+        if (typeof AOS !== 'undefined') AOS.refresh();
+    }
+
     function initAddToCartListeners() {
-        document.querySelectorAll('.btn-add-item').forEach(btn => {
+        document.querySelectorAll('.btn-add-to-cart').forEach(btn => {
             btn.addEventListener('click', function () {
                 const id = parseInt(this.dataset.id); // Menu Item ID
                 // Construct item from data attributes just for optimistic UI or fallback

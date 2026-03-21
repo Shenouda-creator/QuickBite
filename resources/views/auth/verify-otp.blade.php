@@ -42,9 +42,14 @@
 
                         <div class="mb-4">
                             <label for="otp" class="form-label text-center w-100">Verification Code</label>
-                            <input type="text" class="form-control form-control-lg text-center letter-spacing-2" 
-                                   id="otp" name="otp" placeholder="123456" maxlength="6" 
-                                   style="letter-spacing: 0.5em; font-size: 1.5rem;" required autofocus>
+                            <div class="has-validation">
+                                <input type="text" class="form-control form-control-lg text-center letter-spacing-2 @error('otp') is-invalid @enderror" 
+                                       id="otp" name="otp" placeholder="123456" maxlength="6" 
+                                       style="letter-spacing: 0.5em; font-size: 1.5rem;" required autofocus>
+                                @error('otp')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill mb-3">Verify & Login</button>

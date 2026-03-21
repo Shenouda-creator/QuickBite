@@ -13,8 +13,14 @@
                 </div>
                 <div class="col-lg-6">
                     <form action="{{ route('restaurants.index') }}" method="GET" class="search-box menu-search">
+                        @if(request('cuisine'))
+                            <input type="hidden" name="cuisine" value="{{ request('cuisine') }}">
+                        @endif
+                        @if(request('sort'))
+                            <input type="hidden" name="sort" value="{{ request('sort') }}">
+                        @endif
                         <i class="bi bi-search"></i>
-                        <input type="text" name="search" placeholder="Search restaurants..." id="restaurantSearch" value="{{ request('search') }}">
+                        <input type="text" name="search" placeholder="Search restaurants..." id="restaurantSearch" value="{{ request('search') }}" data-autocomplete="restaurants">
                         <button type="submit" class="btn btn-find"><i class="bi bi-search"></i> Search</button>
                     </form>
                 </div>
@@ -72,11 +78,28 @@
     <!-- All Restaurants -->
     <section class="all-restaurants mb-5">
         <div class="container">
-            <div class="cuisine-filters" data-aos="fade-up">
-                <a href="{{ route('restaurants.index', ['cuisine' => 'all'] + request()->except('cuisine', 'page')) }}" class="cuisine-btn {{ request('cuisine', 'all') == 'all' ? 'active' : '' }}">All</a>
-                @foreach(['American' => '🍔', 'Italian' => '🍕', 'Asian' => '🍜', 'Japanese' => '🍣', 'Mexican' => '🌮', 'Dessert' => '🍰'] as $key => $icon)
-                    <a href="{{ route('restaurants.index', ['cuisine' => $key] + request()->except('cuisine', 'page')) }}" class="cuisine-btn {{ request('cuisine') == $key ? 'active' : '' }}">{{ $icon }} {{ $key }}</a>
-                @endforeach
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4" data-aos="fade-up">
+                <div class="cuisine-filters mb-0">
+                    <a href="{{ route('restaurants.index', ['cuisine' => 'all'] + request()->except('cuisine', 'page')) }}" class="cuisine-btn {{ request('cuisine', 'all') == 'all' ? 'active' : '' }}">All</a>
+                    @foreach(['American' => '🍔', 'Italian' => '🍕', 'Asian' => '🍜', 'Japanese' => '🍣', 'Mexican' => '🌮', 'Dessert' => '🍰'] as $key => $icon)
+                        <a href="{{ route('restaurants.index', ['cuisine' => $key] + request()->except('cuisine', 'page')) }}" class="cuisine-btn {{ request('cuisine') == $key ? 'active' : '' }}">{{ $icon }} {{ $key }}</a>
+                    @endforeach
+                </div>
+                
+                <div class="sort-options">
+                    <form action="{{ route('restaurants.index') }}" method="GET" id="sortForm" class="d-flex align-items-center gap-2">
+                        @foreach(request()->except('sort', 'page') as $key => $value)
+                            <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                        @endforeach
+                        <span class="text-muted small fw-bold text-nowrap"><i class="bi bi-sort-down"></i> Sort By:</span>
+                        <select name="sort" class="form-select form-select-sm rounded-pill border-0 shadow-sm px-3" onchange="this.form.submit()" style="width: auto; min-width: 150px;">
+                            <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Most Recent</option>
+                            <option value="rating" {{ request('sort') == 'rating' ? 'selected' : '' }}>Highest Rated</option>
+                            <option value="delivery_time" {{ request('sort') == 'delivery_time' ? 'selected' : '' }}>Fastest Delivery</option>
+                            <option value="min_order" {{ request('sort') == 'min_order' ? 'selected' : '' }}>Lowest Min. Order</option>
+                        </select>
+                    </form>
+                </div>
             </div>
 
             <div class="row g-4 mt-4" id="restaurantsGrid">
@@ -136,7 +159,7 @@
             </div>
             
             <div class="mt-4">
-                {{ $restaurants->withQueryString()->links() }}
+                {{ $restaurants->withQueryString()->links('pagination::custom') }}
             </div>
         </div>
     </section>

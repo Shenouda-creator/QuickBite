@@ -18,23 +18,41 @@ class RestaurantController extends Controller
         
         $query = Restaurant::query();
 
-        if ($request->has('search')) {
+        // Search Logic
+        if ($request->filled('search')) {
             $search = $request->get('search');
             $query->where(function($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('cuisine_type', 'like', "%{$search}%")
-                  ->orWhere('tags', 'like', "%{$search}%");
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhereJsonContains('tags', $search);
             });
         }
 
-        if ($request->has('cuisine')) {
-            $cuisine = $request->get('cuisine');
-            if ($cuisine !== 'all') {
-                $query->where('cuisine_type', 'like', "%{$cuisine}%");
-            }
+        // Cuisine Filtering
+        if ($request->filled('cuisine') && $request->cuisine !== 'all') {
+            $query->where('cuisine_type', 'like', "%{$request->cuisine}%");
         }
 
-        $restaurants = $query->latest()->paginate(12)->appends($request->query());
+        // Sorting Logic
+        $sort = $request->get('sort', 'latest');
+        switch ($sort) {
+            case 'rating':
+                $query->orderByDesc('rating');
+                break;
+            case 'delivery_time':
+                $query->orderBy('delivery_time');
+                break;
+            case 'min_order':
+                $query->orderBy('min_order');
+                break;
+            case 'latest':
+            default:
+                $query->latest();
+                break;
+        }
+
+        $restaurants = $query->paginate(12)->appends($request->query());
 
         return view('restaurants.index', compact('restaurants', 'featuredRestaurants'));
     }

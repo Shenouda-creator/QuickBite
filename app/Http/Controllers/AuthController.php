@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
 {
@@ -37,14 +41,17 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'phone' => 'required|numeric',
-            'country_code' => 'required|string',
+            'phone' => 'required|numeric|digits_between:7,15',
+            'country_code' => 'required|string|starts_with:+',
+        ], [
+            'phone.numeric' => 'The phone number must contain only numbers.',
+            'phone.digits_between' => 'The phone number must be between 7 and 15 digits.',
         ]);
 
-        $fullPhone = $request->country_code . $request->phone;
+        $fullPhone = $request->country_code . (int)$request->phone;
 
         // Check if phone number is unique
-        if (\App\Models\User::where('phone', $fullPhone)->exists()) {
+        if (User::where('phone', $fullPhone)->exists()) {
             return back()->withErrors(['phone' => 'The phone number has already been taken.'])->withInput();
         }
 
@@ -83,24 +90,24 @@ class AuthController extends Controller
 
         $data = session('registration_data');
 
-        if (!$data || $data['otp_code'] != $request->otp || now()->timestamp > $data['otp_expires_at']) {
+        if (!$data || (string)$data['otp_code'] !== (string)$request->otp || now()->timestamp > $data['otp_expires_at']) {
             return back()->withErrors(['otp' => 'Invalid or expired OTP code.']);
         }
 
         // Create User
-        $user = \App\Models\User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => \Illuminate\Support\Facades\Hash::make($data['password']),
+            'password' => Hash::make($data['password']),
             'phone' => $data['phone'],
             'role' => 'customer',
             'phone_verified_at' => now(),
         ]);
 
         // Clear session data
-        session()->forget('registration_data');
+        Session::forget('registration_data');
 
-        \Illuminate\Support\Facades\Auth::login($user);
+        Auth::login($user);
 
         return redirect()->route('home')->with('success', 'Phone verified! Welcome to QuickBite.');
     }
@@ -114,15 +121,17 @@ class AuthController extends Controller
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => 'required|email|exists:users,email',
+            'password' => 'required|string',
+        ], [
+            'email.exists' => 'No account found with this email address.',
         ]);
 
-        if (\Illuminate\Support\Facades\Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
             // Redirect admin to dashboard, customer to home
-            if (\Illuminate\Support\Facades\Auth::user()->isAdmin()) {
+            if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.dashboard');
             }
 
@@ -142,7 +151,7 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
-        \Illuminate\Support\Facades\Auth::logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
